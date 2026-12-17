@@ -1,0 +1,53 @@
+# RCSB PDB Structures Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the RCSB PDB Structures Scraper Apify Actor. Returns Protein Data Bank structure metadata from data.rcsb.org as structured JSON with pdb_id, title, classification, experimental_method, resolution_combined, polymer_entity_count, deposited_at, released_at, authors, entry_url, source, scraped_at plus derived pdb_id_valid, rcsb_data_api_url, cif_download_url, pdb_download_url, resolution_angstrom, high_resolution, deposition_year, release_year, released_days_ago, author_count and run totals. Live sample run returned 3 rows for 4HHB, 1CRN and 6LU7 on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/rcsb-pdb-structures-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~rcsb-pdb-structures-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start plus $0.002 per result ($2.00 per 1,000 results); Bronze $0.0018; Silver $0.0017; Gold $0.0016 ($1.60 per 1,000 from the Store page); Platinum $0.0015; Diamond $0.0014
+- Limits: pdbIds is 1 to 100 PDB IDs (default and prefill ["4HHB", "1CRN", "6LU7"]); maxResults is 1 to 1000 (default and prefill 3) and the Actor loops over pdbIds[:maxResults]
+- Source: reads https://data.rcsb.org/rest/v1/core/entry/{pdb_id} sequentially, one request per ID, public and keyless; no RCSB account or API key
+- Behavior: skips an ID that fails after 4 attempts; succeeds when at least one row is returned; fails when no row is returned; no sentinel row
+- Output: pdb_id, title, classification, experimental_method, resolution_combined, polymer_entity_count, deposited_at, released_at, authors, entry_url, source, scraped_at
+- Derived fields: pdb_id_valid, rcsb_data_api_url, cif_download_url, pdb_download_url, resolution_angstrom, high_resolution, deposition_year, release_year, released_days_ago, author_count, records_returned, unique_pdb_ids, high_resolution_count, missing_resolution_count, best_resolution_angstrom, average_resolution_angstrom, total_polymer_entities, total_authors, earliest_release_year, latest_release_year
+- Last verified: 2026-12-17 against live actor J9gfElQY5omOS6pVW, build 1.0.2, live run FmN2trF2f0BhAFfsJ
+
+## Files
+
+- python/rcsb_pdb_cli.py: Python 3.9+ CLI, zero dependencies
+- node/rcsb_pdb_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run FmN2trF2f0BhAFfsJ on 2026-12-17
+- skills/rcsb-pdb-structures-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, RCSB data rights and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"pdbIds":["4HHB","1CRN","6LU7"],"maxResults":3}
+
+## Output fields
+
+pdb_id, title, classification, experimental_method, resolution_combined, polymer_entity_count, deposited_at, released_at, authors, entry_url, source, scraped_at. The starter adds pdb_id_valid, rcsb_data_api_url, cif_download_url, pdb_download_url, resolution_angstrom, high_resolution, deposition_year, release_year, released_days_ago, author_count, records_returned, unique_pdb_ids, high_resolution_count, missing_resolution_count, best_resolution_angstrom, average_resolution_angstrom, total_polymer_entities, total_authors, earliest_release_year and latest_release_year.
+
+## Example commands
+
+python3 python/rcsb_pdb_cli.py --pdb-ids 4HHB,1CRN,6LU7 --max-results 3 --output structures.json --csv structures.csv
+node node/rcsb_pdb_cli.mjs --pdb-ids 1CRN,4HHB --max-results 2 --output structures.json --csv structures.csv
+python3 python/rcsb_pdb_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + min(len(pdbIds), maxResults) * $0.002 and requests memory=512. With the default input (3 IDs, maxResults=3) the worst-case cap is $0.00605; 20 IDs with maxResults=20 caps at $0.04005; 100 IDs with maxResults=1000 caps at $0.20005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+RCSB PDB usage policies (https://www.rcsb.org/pages/policies) state that wwPDB data files in the PDB archive and RCSB PDB programmatic API data are available under the CC0 1.0 Universal Public Domain Dedication unless they originate from an integrated external resource with its own restrictions. Preserve source, scraped_at, entry_url and author names when republishing.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/rcsb-pdb-structures-scraper. Data source: https://data.rcsb.org/rest/v1/core/entry/4HHB and https://www.rcsb.org/. Independent MIT-licensed starter, not an official RCSB PDB, wwPDB or Apify product.

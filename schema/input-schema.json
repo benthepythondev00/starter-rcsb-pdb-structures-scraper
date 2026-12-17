@@ -1,0 +1,39 @@
+{
+  "title": "RCSB PDB Structures Scraper - Protein Data Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "pdbIds": {
+      "title": "PDB IDs",
+      "type": "array",
+      "description": "RCSB PDB entry identifiers.",
+      "editor": "stringList",
+      "default": [
+        "4HHB",
+        "1CRN",
+        "6LU7"
+      ],
+      "prefill": [
+        "4HHB",
+        "1CRN",
+        "6LU7"
+      ],
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Maximum normalized records saved to the default dataset.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,57 @@
+{
+  "actor": {
+    "id": "J9gfElQY5omOS6pVW",
+    "fullName": "benthepythondev/rcsb-pdb-structures-scraper",
+    "title": "RCSB PDB Structures Scraper - Protein Data",
+    "url": "https://apify.com/benthepythondev/rcsb-pdb-structures-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.002,
+      "BRONZE": 0.0018,
+      "SILVER": 0.0017,
+      "GOLD": 0.0016,
+      "PLATINUM": 0.0015,
+      "DIAMOND": 0.0014
+    }
+  },
+  "storeOffer": "from $1.60 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "a5Xxs1BcNrxSaJRkP",
+    "buildNumber": "1.0.2",
+    "finishedAt": "2026-07-15T11:06:14.710Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "FmN2trF2f0BhAFfsJ",
+    "datasetId": "asdVJYnMigbhYtUbf",
+    "input": {
+      "pdbIds": [
+        "4HHB",
+        "1CRN",
+        "6LU7"
+      ],
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T01:40:29.303Z",
+    "finishedAt": "2026-12-17T01:40:32.773Z",
+    "status": "SUCCEEDED",
+    "buildId": "a5Xxs1BcNrxSaJRkP",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}

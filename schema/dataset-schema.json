@@ -1,0 +1,77 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "pdb_id",
+          "title",
+          "classification",
+          "experimental_method",
+          "resolution_combined",
+          "polymer_entity_count",
+          "deposited_at",
+          "released_at",
+          "authors",
+          "entry_url",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "pdb_id": {
+            "label": "Pdb Id",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "classification": {
+            "label": "Classification",
+            "format": "text"
+          },
+          "experimental_method": {
+            "label": "Experimental Method",
+            "format": "text"
+          },
+          "resolution_combined": {
+            "label": "Resolution Combined",
+            "format": "number"
+          },
+          "polymer_entity_count": {
+            "label": "Polymer Entity Count",
+            "format": "number"
+          },
+          "deposited_at": {
+            "label": "Deposited At",
+            "format": "date"
+          },
+          "released_at": {
+            "label": "Released At",
+            "format": "date"
+          },
+          "authors": {
+            "label": "Authors",
+            "format": "text"
+          },
+          "entry_url": {
+            "label": "Entry Url",
+            "format": "link"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
